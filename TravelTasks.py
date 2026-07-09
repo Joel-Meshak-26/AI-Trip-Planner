@@ -1,53 +1,141 @@
 from crewai import Task
 
+
 def location_task(agent, from_city, destination_city, date_from, date_to):
     return Task(
         description=f"""
-        In French: Provide travel-related information including accommodations, cost of living,
-        visa requirements, transportation, weather, and local events.
+        You are a professional travel expert.
 
-        Traveling from: {from_city}
+        Provide complete travel information in ENGLISH for the following trip.
+
+        Traveling From: {from_city}
         Destination: {destination_city}
         Arrival Date: {date_from}
         Departure Date: {date_to}
 
-        Respond in FRENCH if the destination is in a French-speaking country.
+        Include:
+
+        • Visa requirements
+        • Flight information
+        • Transportation options
+        • Accommodation recommendations
+        • Cost of living
+        • Currency information
+        • Weather forecast
+        • Safety tips
+        • Local customs
+        • Important travel advice
+        • Major local events during the travel period
+
+        IMPORTANT:
+        - Respond ONLY in English.
+        - Never use French or any other language.
+        - Format the response professionally using Markdown.
         """,
-        expected_output="A detailed markdown report with relevant travel data.",
+        expected_output="""
+        A complete travel information report written entirely in English.
+        """,
         agent=agent,
-        output_file='city_report.md',
+        output_file="city_report.md",
     )
+
 
 def guide_task(agent, destination_city, interests, date_from, date_to):
     return Task(
         description=f"""
-        Provide a travel guide with attractions, food recommendations, and events.
-        Tailor recommendations based on user interests: {interests}.
-        
-        Destination: {destination_city}
-        Arrival Date: {date_from}
-        Departure Date: {date_to}
+        You are a local travel guide.
+
+        Destination:
+        {destination_city}
+
+        Travel Dates:
+        {date_from} to {date_to}
+
+        User Interests:
+        {interests}
+
+        Create a detailed travel guide.
+
+        Include:
+
+        • Top tourist attractions
+        • Hidden gems
+        • Best restaurants
+        • Local street food
+        • Cafes
+        • Shopping places
+        • Museums
+        • Adventure activities
+        • Nightlife
+        • Festivals
+        • Photography spots
+
+        IMPORTANT:
+        - Respond ONLY in English.
+        - Never use French or any other language.
+        - Use professional Markdown formatting.
         """,
-        expected_output="A markdown itinerary including attractions, food, and activities.",
+        expected_output="""
+        A detailed travel guide completely written in English.
+        """,
         agent=agent,
-        output_file='guide_report.md',
+        output_file="guide_report.md",
     )
+
 
 def planner_task(context, agent, destination_city, interests, date_from, date_to):
     return Task(
         description=f"""
-        Combine information into a well-structured itinerary. Include:
-        - City introduction (4 paragraphs)
-        - Daily travel plan with time allocations
-        - Expenses and tips
+        You are an expert travel planner.
 
-        Destination: {destination_city}
-        Interests: {interests}
-        Arrival: {date_from}
-        Departure: {date_to}
+        Create a complete day-by-day travel itinerary.
+
+        Destination:
+        {destination_city}
+
+        Travel Dates:
+        {date_from} to {date_to}
+
+        Interests:
+        {interests}
+
+        Include:
+
+        # Destination Overview
+
+        # Day 1
+        Morning
+        Afternoon
+        Evening
+
+        # Day 2
+        Morning
+        Afternoon
+        Evening
+
+        Continue for every travel day.
+
+        Also include:
+
+        • Recommended Hotels
+        • Restaurants
+        • Transportation
+        • Estimated Budget
+        • Packing Checklist
+        • Safety Tips
+        • Emergency Contacts
+        • Best Time to Visit Attractions
+        • Travel Tips
+
+        IMPORTANT:
+        - Respond ONLY in English.
+        - Never use French or any other language.
+        - Use clear headings and professional Markdown formatting.
         """,
-        expected_output="A structured markdown travel itinerary.",
+        expected_output="""
+        A complete professional travel itinerary written entirely in English.
+        """,
         context=context,
         agent=agent,
-        output_file='travel_plan.md',
+        output_file="travel_plan.md",
     )

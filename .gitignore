@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+.venv/
+venv/
+
+# Environment
+.env
+
+# Generated files
+city_report.md
+guide_report.md
+travel_plan.md
+
+# Output
+output/
+
+# macOS
+.DS_Store
